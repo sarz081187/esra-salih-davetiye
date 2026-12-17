@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esra &amp; Salih — Evleniyoruz!</title>
+  <style>
+    :root {
+      --bg: #f8f5f2;
+      --card: #ffffff;
+      --text: #2b2623;
+      --muted: #6e655f;
+      --accent: #6b3e3e;
+      --border: #e6dfd8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    }
+    .hero {
+      padding: 40px 20px;
+      background: linear-gradient(180deg, #efe8e1 0%, #ffffff 100%);
+    }
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .cd-box {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .cd-num {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .cd-label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      background: #f3ece6;
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin: 12px 0 8px;
+      font-weight: 600;
+    }
+    .photo-box {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e9e1d8;
+      margin-top: 10px;
+    }
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .timeline-item {
+      text-align: left;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .time {
+      display: inline-block;
+      background: var(--text);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    form {
+      text-align: left;
+      margin-top: 14px;
+    }
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d6cdc4;
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .choice-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .choice-btn {
+      padding: 10px;
+      border: 1px solid #d6cdc4;
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .choice-btn.active {
+      border-color: var(--accent);
+      background: #f8efef;
+      color: var(--accent);
+    }
+    .status-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Giriş -->
+    <section class="card hero">
+      <div class="eyebrow">Evleniyoruz!</div>
+      <h1>Esra &amp; Salih</h1>
+      <p class="subtitle">Bu özel günümüzü birlikte kutlamak için sizleri aramızda görmekten mutluluk duyarız.</p>
+      <div class="countdown">
+        <div class="cd-box"><div class="cd-num" id="days">0</div><div class="cd-label">GÜN</div></div>
+        <div class="cd-box"><div class="cd-num" id="hours">0</div><div class="cd-label">SAAT</div></div>
+        <div class="cd-box"><div class="cd-num" id="mins">0</div><div class="cd-label">DAKİKA</div></div>
+      </div>
+      <p><strong>22 Ocak 2027 - 11:30</strong><br />Schloß Oberhausen</p>
+      <br />
+      <a href="#rsvp" class="btn">Katılım Bildir</a>
+    </section>
+
+    <!-- Mekan -->
+    <section class="card">
+      <h2>Mekan ve Yol Tarifi</h2>
+      <p class="subtitle">Özel günümüzü harika bir mekanda kutluyoruz.</p>
+      <div class="photo-box">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" alt="Düğün mekanı ve kutlama atmosferi" />
+      </div>
+      <div class="badge">Karşılama ve Kutlama</div>
+      <h3>Schloß Oberhausen</h3>
+      <p class="subtitle">11:30 - 12:30<br />Konrad-Adenauer-Allee 46, 46047 Oberhausen</p>
+      <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Konrad-Adenauer-Allee+46,+46047+Oberhausen">Yol Tarifi Göster</a>
+    </section>
+
+    <!-- Gün Akışı -->
+    <section class="card">
+      <h2>Gün Akışı</h2>
+      <p class="subtitle">Günün planlanan zaman çizelgesi</p>
+      <div class="timeline-item">
+        <span class="time">13:15</span>
+        <strong>Misafirlerin Karşılanması</strong>
+        <p class="subtitle" style="margin:4px 0 0;">Yerleşme ve birlikte başlangıç anı.</p>
+      </div>
+      <div class="timeline-item">
+        <span class="time">14:30</span>
+        <strong>Yemek</strong>
+        <p class="subtitle" style="margin:4px 0 0;">Düğün yemeği</p>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="card" id="rsvp">
+      <h2>Katılıyor musunuz?</h2>
+      <p class="subtitle">Katılım durumunuzu aşağıdan kolayca iletebilirsiniz.</p>
+      <form id="rsvpForm" action="https://formspree.io/f/xdezdqqq" method="POST" onsubmit="handleRsvpSubmit(event)">
+        <div class="field">
+          <label>Katılım Durumu *</label>
+          <div class="choice-group">
+            <button type="button" class="choice-btn active" data-val="Evet" onclick="selectChoice(this)">Evet</button>
+            <button type="button" class="choice-btn" data-val="Hayır" onclick="selectChoice(this)">Hayır</button>
+            <button type="button" class="choice-btn" data-val="Belki" onclick="selectChoice(this)">Belki</button>
+          </div>
+          <input type="hidden" id="attendance" name="katilim_durumu" value="Evet" />
+        </div>
+        <div class="field">
+          <label for="firstName">Ad *</label>
+          <input id="firstName" name="ad" type="text" required />
+        </div>
+        <div class="field">
+          <label for="lastName">Soyad *</label>
+          <input id="lastName" name="soyad" type="text" required />
+        </div>
+        <button type="submit" id="submitBtn" class="btn" style="width:100%;">Yanıtı Gönder</button>
+        <div id="rsvpStatus" class="status-msg"></div>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function selectChoice(btn) {
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('attendance').value = btn.dataset.val;
+    }
+
+    async function handleRsvpSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const btn = document.getElementById('submitBtn');
+      const statusEl = document.getElementById('rsvpStatus');
+      const katilim = document.getElementById('attendance').value;
+      const ad = document.getElementById('firstName').value.trim();
+      const soyad = document.getElementById('lastName').value.trim();
+
+      btn.disabled = true;
+      statusEl.textContent = 'Gönderiliyor...';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (res.ok) {
+          statusEl.textContent = `Teşekkürler ${ad} ${soyad}! "${katilim}" yanıtınız bize ulaştı.`;
+          form.reset();
+          document.querySelectorAll('.choice-btn').forEach((b, idx) => {
+            b.classList.toggle('active', idx === 0);
+          });
+          document.getElementById('attendance').value = 'Evet';
+        } else {
+          statusEl.textContent = 'Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin.';
+        }
+      } catch (err) {
+        statusEl.textContent = 'Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edin.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    const target = new Date('2027-01-22T11:30:00').getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, target - Date.now());
+      document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+      document.getElementById('hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      document.getElementById('mins').textContent = Math.floor((diff / (1000 * 60)) % 60);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 60000);
+  </script>
+</body>
+</html>
