@@ -156,7 +156,7 @@
       font-weight: 600;
       margin-bottom: 6px;
     }
-    input {
+    input, select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid #d6cdc4;
@@ -241,7 +241,7 @@
     <!-- RSVP -->
     <section class="card" id="rsvp">
       <h2>Katılıyor musunuz?</h2>
-      <p class="subtitle">Katılım durumunuzu aşağıdan kolayca iletebilirsiniz.</p>
+      <p class="subtitle">Katılım durumunuzu ve kişi sayısını aşağıdan kolayca iletebilirsiniz.</p>
       <form id="rsvpForm" action="https://formspree.io/f/xdezdqqq" method="POST" onsubmit="handleRsvpSubmit(event)">
         <div class="field">
           <label>Katılım Durumu *</label>
@@ -251,6 +251,17 @@
             <button type="button" class="choice-btn" data-val="Belki" onclick="selectChoice(this)">Belki</button>
           </div>
           <input type="hidden" id="attendance" name="katilim_durumu" value="Evet" />
+        </div>
+        <div class="field" id="guestCountField">
+          <label for="guestCount">Kişi Sayısı *</label>
+          <select id="guestCount" name="kisi_sayisi">
+            <option value="1">1 Kişi</option>
+            <option value="2">2 Kişi</option>
+            <option value="3">3 Kişi</option>
+            <option value="4">4 Kişi</option>
+            <option value="5">5 Kişi</option>
+            <option value="6+">6+ Kişi</option>
+          </select>
         </div>
         <div class="field">
           <label for="firstName">Ad *</label>
@@ -270,7 +281,18 @@
     function selectChoice(btn) {
       btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.getElementById('attendance').value = btn.dataset.val;
+      const val = btn.dataset.val;
+      document.getElementById('attendance').value = val;
+
+      const guestField = document.getElementById('guestCountField');
+      const guestSelect = document.getElementById('guestCount');
+      if (val === 'Hayır') {
+        guestField.style.display = 'none';
+        guestSelect.value = '0';
+      } else {
+        guestField.style.display = 'block';
+        if (guestSelect.value === '0') guestSelect.value = '1';
+      }
     }
 
     async function handleRsvpSubmit(e) {
@@ -279,6 +301,7 @@
       const btn = document.getElementById('submitBtn');
       const statusEl = document.getElementById('rsvpStatus');
       const katilim = document.getElementById('attendance').value;
+      const kisiSayisi = document.getElementById('guestCount').value;
       const ad = document.getElementById('firstName').value.trim();
       const soyad = document.getElementById('lastName').value.trim();
 
@@ -293,12 +316,15 @@
         });
 
         if (res.ok) {
-          statusEl.textContent = `Teşekkürler ${ad} ${soyad}! "${katilim}" yanıtınız bize ulaştı.`;
+          const extra = katilim === 'Hayır' ? '' : ` (${kisiSayisi} kişi)`;
+          statusEl.textContent = `Teşekkürler ${ad} ${soyad}! "${katilim}"${extra} yanıtınız bize ulaştı.`;
           form.reset();
           document.querySelectorAll('.choice-btn').forEach((b, idx) => {
             b.classList.toggle('active', idx === 0);
           });
           document.getElementById('attendance').value = 'Evet';
+          document.getElementById('guestCountField').style.display = 'block';
+          document.getElementById('guestCount').value = '1';
         } else {
           statusEl.textContent = 'Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin.';
         }
