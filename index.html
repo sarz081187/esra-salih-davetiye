@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esra &amp; Salih — Evleniyoruz!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f8f5f2;
@@ -11,165 +15,246 @@
       --text: #2b2623;
       --muted: #6e655f;
       --accent: #6b3e3e;
+      --accent-dark: #532f2f;
       --border: #e6dfd8;
-      --env-bg: #efe8e1;
+      --env-base: #efe8e1;
       --env-flap: #e4dbd0;
-      --gold: #d4af37;
-      --gold-dark: #8e6911;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
     }
 
-    /* Açılış Zarf ve Mühür Perdesi */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .script-title {
+      font-family: "Great Vibes", "Playfair Display", Georgia, serif;
+    }
+
+    /* Full-Screen Envelope Overlay */
     .envelope-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: radial-gradient(circle at top, #f7f4ef 0%, #e6dfd8 100%);
+      background: radial-gradient(circle at 30% 18%, #f6f1eb 0%, var(--env-base) 58%, var(--env-flap) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      overflow: hidden;
+      cursor: pointer;
       perspective: 1400px;
-      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+      transition: transform 0.92s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.72s ease;
     }
+
     .envelope-overlay.open {
       transform: translateY(-100%);
       opacity: 0;
       pointer-events: none;
     }
-    .envelope-stage {
-      width: 100%;
-      max-width: 410px;
-      aspect-ratio: 3 / 4;
+
+    .envelope-emboss-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.78;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 190 C55 150, 95 120, 145 75 C168 54, 188 35, 204 16' stroke='%23ffffff' stroke-width='2.4' stroke-opacity='0.72' transform='translate(-1,-1)'/%3E%3Cpath d='M18 190 C55 150, 95 120, 145 75 C168 54, 188 35, 204 16' stroke='%23c4b7a8' stroke-width='1.5' stroke-opacity='0.58'/%3E%3Cpath d='M65 148 C48 132, 34 118, 28 96 C49 102, 62 118, 65 148 Z' fill='%23efe8e1' stroke='%23c4b7a8' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Cpath d='M105 112 C90 90, 92 66, 106 48 C122 68, 120 92, 105 112 Z' fill='%23f3ede6' stroke='%23c4b7a8' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Cpath d='M138 82 C158 76, 178 82, 192 98 C170 104, 150 98, 138 82 Z' fill='%23efe8e1' stroke='%23c4b7a8' stroke-width='1.2' stroke-opacity='0.65'/%3E%3Ccircle cx='126' cy='156' r='5' fill='%23f3ede6' stroke='%23c4b7a8' stroke-width='1' stroke-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+
+    .envelope-scene {
       position: relative;
-      cursor: pointer;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 24px 50px rgba(43, 38, 35, 0.22);
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.55), transparent 55%),
-        linear-gradient(165deg, #f3ede6 0%, var(--env-bg) 52%, #e2d8cc 100%);
-      border: 1px solid #d7cdc1;
+      width: 100%;
+      height: 100%;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .env-emboss-pattern {
+
+    .env-fold-left,
+    .env-fold-right {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
       pointer-events: none;
-      opacity: 0.72;
-      z-index: 1;
     }
+
+    .env-fold-left {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(212, 200, 187, 0.22) 100%);
+      clip-path: polygon(0 0, 50% 53%, 0 100%);
+      border-right: 1px solid rgba(107, 62, 62, 0.08);
+    }
+
+    .env-fold-right {
+      background: linear-gradient(225deg, rgba(255, 255, 255, 0.22) 0%, rgba(203, 191, 178, 0.26) 100%);
+      clip-path: polygon(100% 0, 50% 53%, 100% 100%);
+    }
+
     .env-flap-top {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
       height: 55%;
-      background: linear-gradient(180deg, #efe7dd 0%, var(--env-flap) 100%);
-      clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-      filter: drop-shadow(0 8px 14px rgba(43, 38, 35, 0.14));
-      z-index: 2;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      filter: drop-shadow(0 14px 18px rgba(43, 38, 35, 0.14));
     }
-    .envelope-stage.unsealed .env-flap-top {
+
+    .env-flap-shape {
+      width: 100%;
+      height: 100%;
+      background-color: var(--env-base);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 190 C55 150, 95 120, 145 75 C168 54, 188 35, 204 16' stroke='%23ffffff' stroke-width='2.4' stroke-opacity='0.72' transform='translate(-1,-1)'/%3E%3Cpath d='M18 190 C55 150, 95 120, 145 75 C168 54, 188 35, 204 16' stroke='%23c4b7a8' stroke-width='1.5' stroke-opacity='0.58'/%3E%3Cpath d='M65 148 C48 132, 34 118, 28 96 C49 102, 62 118, 65 148 Z' fill='%23f3ede6' stroke='%23c4b7a8' stroke-width='1.2' stroke-opacity='0.65'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(180deg, #f3ede6 0%, var(--env-flap) 100%);
+      background-size: 220px 220px, 100% 100%;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: clamp(72px, 14vh, 136px);
+      text-align: center;
+    }
+
+    .envelope-scene.unsealed .env-flap-top {
       transform: rotateX(168deg);
     }
-    .env-header {
-      position: relative;
-      z-index: 4;
-      text-align: center;
-      margin-top: -118px;
-      margin-bottom: 18px;
+
+    .envelope-scene.unsealed .env-flap-shape .flap-names,
+    .envelope-scene.unsealed .env-flap-shape .flap-hint {
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.28s ease, transform 0.35s ease;
+    }
+
+    .flap-names {
+      color: #6b3e3e;
+      font-size: clamp(2.8rem, 8.6vw, 4.4rem);
+      line-height: 1.05;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
       padding: 0 20px;
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.35s ease;
     }
-    .env-header strong {
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 32px;
-      font-weight: 500;
-      color: var(--accent);
-      letter-spacing: 0.5px;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
-    }
-    .env-header span {
-      display: block;
-      margin-top: 4px;
-      font-size: 11px;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      color: var(--accent);
+
+    .flap-hint {
+      margin-top: 8px;
+      color: #6b3e3e;
+      font-size: clamp(0.72rem, 2.2vw, 0.9rem);
       font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      transition: opacity 0.3s ease, transform 0.35s ease;
     }
+
+    .flap-hint {
+      margin-top: 8px;
+      color: #6b3e3e;
+      font-size: clamp(0.72rem, 2.2vw, 0.9rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
     .skip-btn {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      z-index: 6;
-      background: rgba(248, 245, 242, 0.92);
-      border: 1px solid #d5cbc0;
-      color: var(--text);
-      padding: 7px 14px;
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 1005;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      color: #6b3e3e;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(43, 38, 35, 0.08);
+      box-shadow: 0 4px 14px rgba(43, 38, 35, 0.08);
+      transition: background-color 0.2s ease, transform 0.2s ease, opacity 0.3s ease;
     }
-    .botanical-sprig {
+
+    .skip-btn:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .seal-assembly {
       position: absolute;
-      z-index: 3;
-      width: 140px;
-      height: 110px;
-      top: calc(50% - 76px);
-      left: calc(50% + 4px);
-      transform: translateX(-50%) rotate(14deg);
-      pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(43, 38, 35, 0.16));
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .seal-wrap {
-      position: relative;
-      z-index: 5;
-      width: 142px;
-      height: 142px;
+      top: 53%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      width: 190px;
+      height: 205px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .envelope-stage:hover .seal-wrap,
-    .envelope-stage:hover .botanical-sprig {
-      transform: scale(1.04);
-    }
-    .envelope-stage:hover .botanical-sprig {
-      transform: translateX(-50%) rotate(14deg) scale(1.04);
-    }
-    .envelope-stage.unsealed .seal-wrap,
-    .envelope-stage.unsealed .botanical-sprig,
-    .envelope-stage.unsealed .env-header {
-      transform: scale(0.78);
-      opacity: 0;
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
     }
 
-    /* Ana Davetiye Sayfası */
+    .envelope-overlay:hover .seal-assembly {
+      transform: translate(-50%, -50%) scale(1.035);
+    }
+
+    .envelope-overlay:active .seal-assembly {
+      transform: translate(-50%, -50%) scale(0.975);
+    }
+
+    .envelope-scene.unsealed .seal-assembly {
+      transform: translate(-50%, -62%) scale(1.14);
+      opacity: 0;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .dried-flowers-svg {
+      position: absolute;
+      top: -46px;
+      left: 50%;
+      transform: translateX(-44%);
+      width: 165px;
+      height: 145px;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(43, 38, 35, 0.14));
+    }
+
+    .wax-seal-svg {
+      position: relative;
+      z-index: 2;
+      width: 144px;
+      height: 144px;
+      filter:
+        drop-shadow(0 3px 4px rgba(58, 38, 12, 0.34))
+        drop-shadow(0 12px 18px rgba(68, 46, 14, 0.28))
+        drop-shadow(0 20px 26px rgba(43, 30, 12, 0.16));
+    }
+
+    /* Main Invitation Page */
     .container {
+      width: 100%;
       max-width: 540px;
       margin: 0 auto;
       padding: 16px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -179,60 +264,79 @@
       text-align: center;
       box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
     }
+
     .hero {
       padding: 40px 20px;
       background: linear-gradient(180deg, #efe8e1 0%, #ffffff 100%);
     }
+
     .eyebrow {
       font-size: 12px;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--muted);
       margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 32px;
       font-weight: 600;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 700;
       margin-bottom: 10px;
+      color: var(--text);
     }
+
     h2 {
-      font-size: 22px;
+      font-size: 24px;
+      font-weight: 700;
       margin-bottom: 8px;
+      color: var(--text);
     }
+
     h3 {
       font-size: 18px;
+      font-weight: 600;
       margin-bottom: 6px;
+      color: var(--text);
     }
+
     .subtitle {
       color: var(--muted);
       font-size: 15px;
       margin-bottom: 20px;
     }
+
     .countdown {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       margin: 18px 0;
     }
+
     .cd-box {
       background: var(--bg);
-      border-radius: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 10px;
     }
+
     .cd-num {
       font-size: 22px;
       font-weight: 700;
       color: var(--accent);
     }
+
     .cd-label {
       font-size: 11px;
       letter-spacing: 1px;
       color: var(--muted);
+      font-weight: 600;
     }
+
     .btn {
       display: inline-block;
       background: var(--accent);
-      color: #fff;
+      color: #ffffff;
       text-decoration: none;
       padding: 12px 22px;
       border-radius: 10px;
@@ -240,26 +344,39 @@
       border: none;
       cursor: pointer;
       font-size: 15px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
     }
+
+    .btn:hover:not(:disabled) {
+      background: var(--accent-dark);
+    }
+
     .btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
     }
+
     .btn-outline {
       background: transparent;
       color: var(--text);
       border: 1px solid var(--border);
     }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
     .badge {
       display: inline-block;
       font-size: 12px;
       background: #f3ece6;
       color: var(--accent);
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      margin: 12px 0 8px;
+      margin: 14px 0 8px;
       font-weight: 600;
     }
+
     .photo-box {
       width: 100%;
       height: 220px;
@@ -268,249 +385,315 @@
       background: #e9e1d8;
       margin-top: 10px;
     }
+
     .photo-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
     .timeline-item {
       text-align: left;
-      padding: 12px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--border);
     }
-    .timeline-item:last-child { border-bottom: none; }
+
+    .timeline-item:last-child {
+      border-bottom: none;
+      padding-bottom: 4px;
+    }
+
     .time {
       display: inline-block;
       background: var(--text);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       margin-right: 8px;
     }
+
     form {
       text-align: left;
       margin-top: 14px;
     }
-    .field { margin-bottom: 14px; }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
     label {
       display: block;
       font-size: 13px;
       font-weight: 600;
       margin-bottom: 6px;
+      color: var(--text);
     }
-    input, select {
+
+    input,
+    select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border: 1px solid #d6cdc4;
       border-radius: 10px;
       font-size: 14px;
       font-family: inherit;
       background: #fff;
+      color: var(--text);
     }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(107, 62, 62, 0.12);
+    }
+
     .choice-group {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
     }
+
     .choice-btn {
-      padding: 10px;
+      padding: 11px 8px;
       border: 1px solid #d6cdc4;
       border-radius: 10px;
       background: #fff;
+      color: var(--text);
       cursor: pointer;
       font-weight: 600;
+      font-size: 14px;
+      transition: all 0.2s ease;
     }
+
     .choice-btn.active {
       border-color: var(--accent);
       background: #f8efef;
       color: var(--accent);
     }
+
     .status-msg {
       margin-top: 12px;
       font-size: 14px;
       color: var(--accent);
       font-weight: 600;
       text-align: center;
+      min-height: 20px;
     }
   </style>
 </head>
 <body>
-  <!-- Açılış Zarf ve Mühür Animasyonu -->
-  <div class="envelope-overlay" id="envelopeOverlay">
-    <div class="envelope-stage" id="envelopeStage" onclick="openEnvelope()">
-      <button type="button" class="skip-btn" onclick="event.stopPropagation(); openEnvelope();">Davetiyeyi Aç</button>
+  <!-- Full-Screen Embossed Envelope Opening Overlay -->
+  <div class="envelope-overlay" id="envelopeOverlay" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Davetiyeyi açmak için dokunun" onkeydown="if(event.key==='Enter'||event.key===' '){openEnvelope();}">
+    <div class="envelope-emboss-bg"></div>
+    <button type="button" class="skip-btn" id="skipEnvelopeBtn" onclick="event.stopPropagation(); openEnvelope();">Davetiyeyi Aç</button>
 
-      <!-- Kabartma Çiçek Deseni -->
-      <svg class="env-emboss-pattern" viewBox="0 0 400 540" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs>
-          <pattern id="floralEmboss" width="130" height="130" patternUnits="userSpaceOnUse">
-            <path d="M18 122 C26 92, 48 76, 62 46 C70 30, 82 22, 102 18" fill="none" stroke="#c8bdb0" stroke-width="2" />
-            <path d="M36 86 C20 82, 14 68, 26 60 C38 64, 42 74, 36 86 Z" fill="#dcd3c7" stroke="#c8bdb0" stroke-width="1" />
-            <path d="M54 58 C66 64, 78 58, 72 44 C60 44, 54 50, 54 58 Z" fill="#dcd3c7" stroke="#c8bdb0" stroke-width="1" />
-            <circle cx="96" cy="96" r="6" fill="#dcd3c7" stroke="#c8bdb0" stroke-width="1" />
-            <circle cx="96" cy="86" r="5" fill="#e5ddd2" />
-            <circle cx="105" cy="92" r="5" fill="#e5ddd2" />
-            <circle cx="102" cy="103" r="5" fill="#e5ddd2" />
-            <circle cx="90" cy="103" r="5" fill="#e5ddd2" />
-            <circle cx="87" cy="92" r="5" fill="#e5ddd2" />
-          </pattern>
-        </defs>
-        <rect width="400" height="540" fill="url(#floralEmboss)" />
-        <line x1="0" y1="0" x2="200" y2="295" stroke="#cfc4b7" stroke-width="1.5" opacity="0.65" />
-        <line x1="400" y1="0" x2="200" y2="295" stroke="#cfc4b7" stroke-width="1.5" opacity="0.65" />
-      </svg>
+    <div class="envelope-scene" id="envelopeScene">
+      <div class="env-fold-left"></div>
+      <div class="env-fold-right"></div>
 
-      <div class="env-flap-top"></div>
-
-      <div class="env-header">
-        <strong>Esra &amp; Salih</strong>
-        <span>Mühre dokunarak açın</span>
+      <div class="env-flap-top">
+        <div class="env-flap-shape">
+          <div class="script-title flap-names">Esra &amp; Salih</div>
+          <div class="flap-hint">Mühre dokunarak açın</div>
+        </div>
       </div>
 
-      <!-- Kuru Çiçek / Başak Detayı -->
-      <svg class="botanical-sprig" viewBox="0 0 140 110" aria-hidden="true">
-        <path d="M35 102 C54 78, 78 56, 114 24" fill="none" stroke="#8f7d67" stroke-width="1.8" stroke-linecap="round" />
-        <ellipse cx="96" cy="34" rx="22" ry="11" transform="rotate(-32 96 34)" fill="#efe4d2" opacity="0.92" />
-        <circle cx="56" cy="64" r="4" fill="#f7f2ea" />
-        <circle cx="67" cy="57" r="4.5" fill="#f2eadc" />
-        <circle cx="61" cy="48" r="3.8" fill="#f7f2ea" />
-        <circle cx="77" cy="46" r="4" fill="#f2eadc" />
-        <circle cx="85" cy="53" r="3.6" fill="#f7f2ea" />
-      </svg>
+      <div class="seal-assembly" aria-hidden="true">
+        <!-- Dried Floral Sprig Accent -->
+        <svg class="dried-flowers-svg" viewBox="0 0 165 145" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#9b8362" stroke-width="1.35" fill="none" stroke-linecap="round">
+            <path d="M80 124 C74 96, 62 72, 46 44" />
+            <path d="M80 124 C86 92, 92 64, 102 32" />
+            <path d="M74 94 C58 84, 44 78, 30 70" />
+            <path d="M84 88 C100 78, 114 70, 128 58" />
+          </g>
+          <g>
+            <circle cx="46" cy="44" r="4.5" fill="#fffaf2" stroke="#dfd3c0" stroke-width="0.9" />
+            <circle cx="54" cy="34" r="4.2" fill="#fffaf2" stroke="#dfd3c0" stroke-width="0.9" />
+            <circle cx="30" cy="70" r="4" fill="#fffaf2" stroke="#dfd3c0" stroke-width="0.9" />
+            <circle cx="102" cy="32" r="4.6" fill="#fffaf2" stroke="#dfd3c0" stroke-width="0.9" />
+            <circle cx="118" cy="38" r="4.2" fill="#fffaf2" stroke="#dfd3c0" stroke-width="0.9" />
+            <circle cx="128" cy="58" r="4.4" fill="#fffaf2" stroke="#dfd3c0" stroke-width="0.9" />
+          </g>
+          <g transform="rotate(24 108 78)">
+            <ellipse cx="108" cy="76" rx="10" ry="22" fill="#f2e6d3" opacity="0.95" />
+            <ellipse cx="106" cy="74" rx="7" ry="18" fill="#faf3e8" opacity="0.85" />
+          </g>
+        </svg>
 
-      <!-- Doğal Görünümlü Eriyik Altın Mühür -->
-      <div class="seal-wrap" aria-hidden="true">
-        <svg viewBox="0 0 180 180" width="142" height="142">
+        <!-- Organic Melted Antique Gold E&S Wax Seal -->
+        <svg class="wax-seal-svg" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <radialGradient id="waxRimGrad" cx="35%" cy="28%" r="68%">
-              <stop offset="0%" stop-color="#f7e296" />
-              <stop offset="35%" stop-color="#d7b13b" />
-              <stop offset="72%" stop-color="#a27916" />
-              <stop offset="100%" stop-color="#694b07" />
+            <radialGradient id="waxGoldBase" cx="30%" cy="24%" r="76%">
+              <stop offset="0%" stop-color="#faecc0" />
+              <stop offset="22%" stop-color="#e5be58" />
+              <stop offset="52%" stop-color="#bc8c22" />
+              <stop offset="80%" stop-color="#8b6110" />
+              <stop offset="100%" stop-color="#583b07" />
             </radialGradient>
-            <radialGradient id="waxCenterGrad" cx="42%" cy="38%" r="62%">
-              <stop offset="0%" stop-color="#dfb946" />
-              <stop offset="55%" stop-color="#b48a1e" />
-              <stop offset="100%" stop-color="#7c5b0c" />
+            <radialGradient id="waxPooledRim" cx="28%" cy="22%" r="78%">
+              <stop offset="0%" stop-color="#fff6d4" stop-opacity="0.92" />
+              <stop offset="36%" stop-color="#e2ba52" stop-opacity="0.45" />
+              <stop offset="70%" stop-color="#986b13" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#472d04" stop-opacity="0.95" />
             </radialGradient>
-            <filter id="waxGrain" x="-10%" y="-10%" width="120%" height="120%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="17" result="noise" />
-              <feColorMatrix type="matrix" values="0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.05  0 0 0 0.14 0" in="noise" result="tint" />
-              <feComposite in="tint" in2="SourceGraphic" operator="atop" />
-            </filter>
+            <radialGradient id="waxGoldCavity" cx="64%" cy="68%" r="70%">
+              <stop offset="0%" stop-color="#f0d67a" />
+              <stop offset="44%" stop-color="#c99b2a" />
+              <stop offset="78%" stop-color="#946814" />
+              <stop offset="100%" stop-color="#624108" />
+            </radialGradient>
+            <linearGradient id="cavityInnerShadow" x1="15%" y1="10%" x2="85%" y2="90%">
+              <stop offset="0%" stop-color="#4d3205" stop-opacity="0.78" />
+              <stop offset="35%" stop-color="#c79928" stop-opacity="0.15" />
+              <stop offset="75%" stop-color="#f7e29a" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#fff6d1" stop-opacity="0.88" />
+            </linearGradient>
+            <clipPath id="sealClip">
+              <path d="M76,9 C90,9 102,15 112,21 C121,27 131,37 136,51 C141,64 141,79 136,93 C132,107 125,121 112,131 C99,140 82,143 66,140 C50,138 33,134 22,122 C12,111 9,95 10,79 C11,64 12,48 21,35 C30,22 44,14 59,11 C65,10 70,9 76,9 Z" />
+            </clipPath>
           </defs>
 
-          <!-- Katmanlı Dış Gölge -->
-          <ellipse cx="93" cy="99" rx="61" ry="56" fill="rgba(43, 38, 35, 0.26)" />
-          <ellipse cx="91" cy="94" rx="58" ry="53" fill="rgba(75, 52, 8, 0.22)" />
+          <path
+            d="M76,9 C90,9 102,15 112,21 C121,27 131,37 136,51 C141,64 141,79 136,93 C132,107 125,121 112,131 C99,140 82,143 66,140 C50,138 33,134 22,122 C12,111 9,95 10,79 C11,64 12,48 21,35 C30,22 44,14 59,11 C65,10 70,9 76,9 Z"
+            fill="url(#waxGoldBase)"
+            stroke="#533606"
+            stroke-width="1.2"
+          />
 
-          <!-- Organik Eriyik Mum Gövdesi -->
-          <g filter="url(#waxGrain)">
-            <path
-              d="M90 19 C104 17, 114 27, 126 31 C138 35, 148 44, 152 57 C156 70, 163 82, 158 96 C153 110, 157 124, 145 135 C133 146, 121 153, 107 156 C93 159, 81 165, 66 158 C51 151, 38 145, 30 131 C22 117, 18 103, 22 89 C26 75, 21 60, 31 48 C41 36, 51 28, 65 24 C75 21, 82 20, 90 19 Z"
-              fill="url(#waxRimGrad)"
-            />
-            <!-- Dış Eriyik Damla Kabartması -->
-            <path
-              d="M90 26 C105 25, 117 33, 128 40 C139 47, 147 61, 148 76 C149 91, 151 107, 141 121 C131 135, 117 144, 102 148 C87 152, 71 151, 57 143 C43 135, 33 122, 30 107 C27 92, 28 75, 36 61 C44 47, 56 36, 70 30 C77 27, 83 26, 90 26 Z"
-              fill="none"
-              stroke="#fff0b3"
-              stroke-width="2.2"
-              stroke-opacity="0.45"
-            />
-            <!-- İç Mühür Çukuru -->
-            <path
-              d="M90 42 C111 41, 128 57, 129 79 C130 101, 115 121, 93 124 C70 127, 51 111, 50 89 C49 66, 66 43, 90 42 Z"
-              fill="url(#waxCenterGrad)"
-              stroke="#5c4106"
-              stroke-width="2"
-              stroke-opacity="0.55"
-            />
-            <!-- İnce Botanik Çizgiler -->
-            <path d="M104 56 C109 64, 108 73, 102 80" fill="none" stroke="#f5dc88" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
-            <path d="M76 104 C70 112, 73 120, 82 121" fill="none" stroke="#5b3f06" stroke-width="1.5" stroke-linecap="round" opacity="0.65" />
-            <!-- Kabartma Monogram -->
-            <text
-              x="90"
-              y="102"
-              text-anchor="middle"
-              fill="#4b3405"
-              stroke="#f5dc88"
-              stroke-width="0.65"
-              font-family="Georgia, 'Times New Roman', serif"
-              font-size="34"
-              font-style="italic"
-              font-weight="700"
-              letter-spacing="1.5"
-            >E&amp;S</text>
+          <path
+            d="M76,14 C88,14 99,19 108,25 C117,31 125,41 130,53 C134,66 134,80 130,93 C126,105 119,117 107,125 C95,134 80,136 65,134 C51,132 37,128 27,117 C18,107 16,93 17,79 C18,65 19,51 27,39 C35,28 47,21 60,17 C66,15 71,14 76,14 Z"
+            fill="none"
+            stroke="url(#waxPooledRim)"
+            stroke-width="8.5"
+            opacity="0.76"
+          />
+
+          <!-- Subtle Wax Noise Texture (No Broken Lighting Filters) -->
+          <g clip-path="url(#sealClip)" opacity="0.52">
+            <path d="M22,55 C28,50 33,47 39,46" stroke="#fff7d6" stroke-width="1.2" fill="none" stroke-linecap="round" />
+            <path d="M114,108 C120,104 125,98 128,91" stroke="#4f3305" stroke-width="1.3" fill="none" stroke-linecap="round" />
+            <circle cx="34" cy="34" r="1.4" fill="#fff8dc" opacity="0.8" />
+            <circle cx="118" cy="38" r="1.1" fill="#593b06" opacity="0.65" />
+            <circle cx="105" cy="122" r="1.6" fill="#fff3c4" opacity="0.7" />
+            <circle cx="44" cy="119" r="1.2" fill="#4f3305" opacity="0.6" />
           </g>
+
+          <circle cx="75" cy="75" r="47.5" fill="url(#waxGoldCavity)" stroke="url(#cavityInnerShadow)" stroke-width="5.2" />
+          <circle cx="75" cy="75" r="42.5" fill="none" stroke="#4d3205" stroke-width="1.15" stroke-opacity="0.62" />
+
+          <text
+            x="75"
+            y="84"
+            text-anchor="middle"
+            font-family="'Playfair Display', Georgia, serif"
+            font-size="30"
+            font-weight="700"
+            letter-spacing="1.2"
+            fill="#fff7d6"
+            opacity="0.78"
+            transform="translate(-1.2, -1.2)"
+          >
+            E&amp;S
+          </text>
+          <text
+            x="75"
+            y="84"
+            text-anchor="middle"
+            font-family="'Playfair Display', Georgia, serif"
+            font-size="30"
+            font-weight="700"
+            letter-spacing="1.2"
+            fill="#472e04"
+          >
+            E&amp;S
+          </text>
         </svg>
       </div>
     </div>
   </div>
 
-  <div class="container">
-    <!-- Giriş -->
+  <!-- Main Content -->
+  <main class="container">
     <section class="card hero">
       <div class="eyebrow">Evleniyoruz!</div>
       <h1>Esra &amp; Salih</h1>
       <p class="subtitle">Bu özel günümüzü birlikte kutlamak için sizleri aramızda görmekten mutluluk duyarız.</p>
-      <div class="countdown">
-        <div class="cd-box"><div class="cd-num" id="days">0</div><div class="cd-label">GÜN</div></div>
-        <div class="cd-box"><div class="cd-num" id="hours">0</div><div class="cd-label">SAAT</div></div>
-        <div class="cd-box"><div class="cd-num" id="mins">0</div><div class="cd-label">DAKİKA</div></div>
+      <div class="countdown" aria-label="Geri Sayım">
+        <div class="cd-box">
+          <div class="cd-num" id="days">0</div>
+          <div class="cd-label">GÜN</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="hours">0</div>
+          <div class="cd-label">SAAT</div>
+        </div>
+        <div class="cd-box">
+          <div class="cd-num" id="mins">0</div>
+          <div class="cd-label">DAKİKA</div>
+        </div>
       </div>
       <p><strong>22 Ocak 2027 - 11:30</strong><br />Schloß Oberhausen</p>
       <br />
       <a href="#rsvp" class="btn">Katılım Bildir</a>
     </section>
 
-    <!-- Mekan -->
     <section class="card">
       <h2>Mekan ve Yol Tarifi</h2>
       <p class="subtitle">Özel günümüzü harika bir mekanda kutluyoruz.</p>
       <div class="photo-box">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Düğün mekanı ve kutlama atmosferi" />
+        <img
+          src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+          alt="Schloß Oberhausen düğün atmosferi"
+          onerror="this.src='https://placehold.co/1000x440/e9e1d8/6b3e3e?text=Schloss+Oberhausen'"
+        />
       </div>
       <div class="badge">Karşılama ve Kutlama</div>
       <h3>Schloß Oberhausen</h3>
       <p class="subtitle">11:30 - 12:30<br />Konrad-Adenauer-Allee 46, 46047 Oberhausen</p>
-      <a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://maps.google.com/?q=Konrad-Adenauer-Allee+46,+46047+Oberhausen">Yol Tarifi Göster</a>
+      <a
+        class="btn btn-outline"
+        target="_blank"
+        rel="noopener noreferrer"
+        href="https://maps.google.com/?q=Konrad-Adenauer-Allee+46,+46047+Oberhausen"
+      >
+        Yol Tarifi Göster
+      </a>
     </section>
 
-    <!-- Gün Akışı -->
     <section class="card">
       <h2>Gün Akışı</h2>
       <p class="subtitle">Günün planlanan zaman çizelgesi</p>
       <div class="timeline-item">
         <span class="time">13:15</span>
         <strong>Misafirlerin Karşılanması</strong>
-        <p class="subtitle" style="margin:4px 0 0;">Yerleşme ve birlikte başlangıç anı.</p>
+        <p class="subtitle" style="margin: 4px 0 0;">Yerleşme ve birlikte başlangıç anı.</p>
       </div>
       <div class="timeline-item">
         <span class="time">14:30</span>
         <strong>Yemek</strong>
-        <p class="subtitle" style="margin:4px 0 0;">Düğün yemeği</p>
+        <p class="subtitle" style="margin: 4px 0 0;">Düğün yemeği</p>
       </div>
     </section>
 
-    <!-- RSVP -->
     <section class="card" id="rsvp">
       <h2>Katılıyor musunuz?</h2>
       <p class="subtitle">Katılım durumunuzu ve kişi sayısını aşağıdan kolayca iletebilirsiniz.</p>
       <form id="rsvpForm" action="https://formspree.io/f/xdezdqqq" method="POST" onsubmit="handleRsvpSubmit(event)">
         <div class="field">
           <label>Katılım Durumu *</label>
-          <div class="choice-group">
+          <div class="choice-group" role="group" aria-label="Katılım Durumu">
             <button type="button" class="choice-btn active" data-val="Evet" onclick="selectChoice(this)">Evet</button>
             <button type="button" class="choice-btn" data-val="Hayır" onclick="selectChoice(this)">Hayır</button>
             <button type="button" class="choice-btn" data-val="Belki" onclick="selectChoice(this)">Belki</button>
           </div>
           <input type="hidden" id="attendance" name="katilim_durumu" value="Evet" />
         </div>
+
         <div class="field" id="guestCountField">
           <label for="guestCount">Kişi Sayısı *</label>
           <select id="guestCount" name="kisi_sayisi">
@@ -522,44 +705,64 @@
             <option value="6+">6+ Kişi</option>
           </select>
         </div>
+
         <div class="field">
           <label for="firstName">Ad *</label>
           <input id="firstName" name="ad" type="text" required />
         </div>
+
         <div class="field">
           <label for="lastName">Soyad *</label>
           <input id="lastName" name="soyad" type="text" required />
         </div>
-        <button type="submit" id="submitBtn" class="btn" style="width:100%;">Yanıtı Gönder</button>
-        <div id="rsvpStatus" class="status-msg"></div>
+
+        <button type="submit" id="submitBtn" class="btn" style="width: 100%;">Yanıtı Gönder</button>
+        <div id="rsvpStatus" class="status-msg" aria-live="polite"></div>
       </form>
     </section>
-  </div>
+  </main>
 
   <script>
     function openEnvelope() {
-      const stage = document.getElementById('envelopeStage');
+      const scene = document.getElementById('envelopeScene');
       const overlay = document.getElementById('envelopeOverlay');
-      stage.classList.add('unsealed');
-      setTimeout(() => {
+      const skipBtn = document.getElementById('skipEnvelopeBtn');
+      if (!scene || !overlay || scene.classList.contains('unsealed')) return;
+
+      scene.classList.add('unsealed');
+      overlay.setAttribute('aria-expanded', 'true');
+      if (skipBtn) {
+        skipBtn.style.opacity = '0';
+        skipBtn.style.pointerEvents = 'none';
+      }
+
+      setTimeout(function () {
         overlay.classList.add('open');
-      }, 360);
+      }, 460);
     }
 
     function selectChoice(btn) {
-      btn.parentElement.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('active'));
+      if (!btn || !btn.parentElement) return;
+      btn.parentElement.querySelectorAll('.choice-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
       btn.classList.add('active');
-      const val = btn.dataset.val;
-      document.getElementById('attendance').value = val;
 
+      const val = btn.dataset.val || 'Evet';
+      const attendanceInput = document.getElementById('attendance');
       const guestField = document.getElementById('guestCountField');
       const guestSelect = document.getElementById('guestCount');
-      if (val === 'Hayır') {
-        guestField.style.display = 'none';
-        guestSelect.value = '0';
-      } else {
-        guestField.style.display = 'block';
-        if (guestSelect.value === '0') guestSelect.value = '1';
+
+      if (attendanceInput) attendanceInput.value = val;
+
+      if (guestField && guestSelect) {
+        if (val === 'Hayır') {
+          guestField.style.display = 'none';
+          guestSelect.value = '0';
+        } else {
+          guestField.style.display = 'block';
+          if (guestSelect.value === '0') guestSelect.value = '1';
+        }
       }
     }
 
@@ -573,8 +776,13 @@
       const ad = document.getElementById('firstName').value.trim();
       const soyad = document.getElementById('lastName').value.trim();
 
-      btn.disabled = true;
-      statusEl.textContent = 'Gönderiliyor...';
+      if (!ad || !soyad) {
+        if (statusEl) statusEl.textContent = 'Lütfen ad ve soyad alanlarını doldurun.';
+        return;
+      }
+
+      if (btn) btn.disabled = true;
+      if (statusEl) statusEl.textContent = 'Gönderiliyor...';
 
       try {
         const res = await fetch(form.action, {
@@ -584,34 +792,46 @@
         });
 
         if (res.ok) {
-          const extra = katilim === 'Hayır' ? '' : ` (${kisiSayisi} kişi)`;
-          statusEl.textContent = `Teşekkürler ${ad} ${soyad}! "${katilim}"${extra} yanıtınız bize ulaştı.`;
+          const extra = katilim === 'Hayır' ? '' : ' (' + kisiSayisi + ' kişi)';
+          if (statusEl) {
+            statusEl.textContent = 'Teşekkürler ' + ad + ' ' + soyad + '! "' + katilim + '"' + extra + ' yanıtınız bize ulaştı.';
+          }
           form.reset();
-          document.querySelectorAll('.choice-btn').forEach((b, idx) => {
+          document.querySelectorAll('.choice-btn').forEach(function (b, idx) {
             b.classList.toggle('active', idx === 0);
           });
           document.getElementById('attendance').value = 'Evet';
           document.getElementById('guestCountField').style.display = 'block';
           document.getElementById('guestCount').value = '1';
-        } else {
+        } else if (statusEl) {
           statusEl.textContent = 'Gönderim sırasında bir sorun oluştu. Lütfen tekrar deneyin.';
         }
       } catch (err) {
-        statusEl.textContent = 'Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edin.';
+        if (statusEl) {
+          statusEl.textContent = 'Bağlantı hatası oluştu. Lütfen internet bağlantınızı kontrol edin.';
+        }
       } finally {
-        btn.disabled = false;
+        if (btn) btn.disabled = false;
       }
     }
 
-    const target = new Date('2027-01-22T11:30:00').getTime();
+    const weddingTarget = new Date('2027-01-22T11:30:00').getTime();
+
     function updateCountdown() {
-      const diff = Math.max(0, target - Date.now());
-      document.getElementById('days').textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
-      document.getElementById('hours').textContent = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      document.getElementById('mins').textContent = Math.floor((diff / (1000 * 60)) % 60);
+      const diff = Math.max(0, weddingTarget - Date.now());
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minsEl = document.getElementById('mins');
+
+      if (daysEl) daysEl.textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24)));
+      if (hoursEl) hoursEl.textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24));
+      if (minsEl) minsEl.textContent = String(Math.floor((diff / (1000 * 60)) % 60));
     }
-    updateCountdown();
-    setInterval(updateCountdown, 60000);
+
+    window.addEventListener('load', function () {
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+    });
   </script>
 </body>
 </html>
