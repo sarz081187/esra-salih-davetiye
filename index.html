@@ -12,10 +12,10 @@
       --muted: #6e655f;
       --accent: #6b3e3e;
       --border: #e6dfd8;
-      --env-bg: #efe8e1;
-      --env-flap: #e4dbd0;
+      --env-bg: #eef2eb;
+      --env-flap: #dfe6da;
       --gold: #d4af37;
-      --gold-dark: #9e7914;
+      --gold-dark: #a6821c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -30,7 +30,7 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: radial-gradient(circle at top, #f7f4ef 0%, #e6dfd8 100%);
+      background: radial-gradient(circle at top, #f7f4ef 0%, #e7e0d6 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -48,7 +48,7 @@
       top: 16px;
       right: 16px;
       z-index: 1001;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.85);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 7px 14px;
@@ -65,22 +65,19 @@
       cursor: pointer;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 22px 45px rgba(43, 38, 35, 0.18);
+      box-shadow: 0 22px 45px rgba(43, 38, 35, 0.16);
       background: var(--env-bg);
-      border: 1px solid #d9cfc4;
+      border: 1px solid #d4ddd0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
     }
-    .env-floral-bg {
+    .env-pattern {
       position: absolute;
       inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0.32;
-      pointer-events: none;
+      background-image: radial-gradient(rgba(107, 128, 102, 0.14) 1px, transparent 1px);
+      background-size: 18px 18px;
     }
     .env-flap-top {
       position: absolute;
@@ -88,51 +85,57 @@
       left: 0;
       right: 0;
       height: 54%;
-      background: linear-gradient(180deg, #ece4da 0%, var(--env-flap) 100%);
+      background: var(--env-flap);
       clip-path: polygon(0 0, 100% 0, 50% 100%);
       transform-origin: top center;
       transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-      border-bottom: 1px solid rgba(107, 62, 62, 0.14);
+      border-bottom: 1px solid rgba(107, 128, 102, 0.18);
       z-index: 2;
     }
     .envelope-stage.unsealed .env-flap-top {
       transform: rotateX(165deg);
     }
-    .seal-wrap {
+    .wax-seal {
       position: relative;
       z-index: 4;
-      width: 132px;
-      height: 132px;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #f0d378, var(--gold) 58%, var(--gold-dark) 100%);
+      box-shadow: 0 8px 20px rgba(122, 92, 14, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #5a4208;
+      font-family: Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 2px solid rgba(255, 245, 200, 0.65);
       transition: transform 0.35s ease, opacity 0.35s ease;
     }
-    .envelope-stage:hover .seal-wrap {
-      transform: scale(1.05);
+    .envelope-stage:hover .wax-seal {
+      transform: scale(1.06);
     }
-    .envelope-stage.unsealed .seal-wrap {
+    .envelope-stage.unsealed .wax-seal {
       transform: scale(0.75);
       opacity: 0;
     }
     .env-caption {
       position: relative;
       z-index: 3;
-      margin-top: 10px;
+      margin-top: 24px;
       text-align: center;
-      padding: 8px 18px;
-      border-radius: 12px;
-      background: rgba(248, 245, 242, 0.85);
+      padding: 0 20px;
     }
     .env-caption strong {
       display: block;
-      font-family: Georgia, serif;
-      font-size: 20px;
-      color: var(--accent);
-      margin-bottom: 2px;
+      font-size: 18px;
+      color: var(--text);
+      margin-bottom: 4px;
     }
     .env-caption span {
-      font-size: 11px;
+      font-size: 12px;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--muted);
@@ -316,47 +319,9 @@
   <div class="envelope-overlay" id="envelopeOverlay">
     <button type="button" class="skip-btn" onclick="openEnvelope()">Davetiyeyi Aç</button>
     <div class="envelope-stage" id="envelopeStage" onclick="openEnvelope()">
+      <div class="env-pattern"></div>
       <div class="env-flap-top"></div>
-
-      <div class="seal-wrap" aria-hidden="true">
-        <svg viewBox="0 0 160 160" width="132" height="132">
-          <defs>
-            <radialGradient id="waxPool" cx="38%" cy="32%" r="62%">
-              <stop offset="0%" stop-color="#f3da84" />
-              <stop offset="48%" stop-color="#d4af37" />
-              <stop offset="85%" stop-color="#9e7914" />
-              <stop offset="100%" stop-color="#6d5007" />
-            </radialGradient>
-            <radialGradient id="waxRecess" cx="50%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#c9a22d" />
-              <stop offset="75%" stop-color="#a88118" />
-              <stop offset="100%" stop-color="#7c5b0b" />
-            </radialGradient>
-          </defs>
-          <!-- Doğal damla gölgesi -->
-          <ellipse cx="82" cy="88" rx="54" ry="50" fill="rgba(43, 38, 35, 0.22)" />
-          <!-- Eriyik dış kenar -->
-          <path
-            d="M80 18 C96 16, 108 25, 121 30 C134 35, 142 52, 141 68 C140 83, 146 98, 136 113 C126 128, 110 137, 94 140 C78 143, 62 145, 47 135 C32 125, 22 110, 22 93 C22 77, 15 62, 24 47 C33 32, 48 25, 64 21 C70 19, 75 18, 80 18 Z"
-            fill="url(#waxPool)"
-          />
-          <!-- İç mühür çukuru -->
-          <circle cx="80" cy="80" r="42" fill="url(#waxRecess)" stroke="#e8ca68" stroke-width="2.2" stroke-opacity="0.7" />
-          <!-- Monogram -->
-          <text
-            x="80"
-            y="90"
-            text-anchor="middle"
-            fill="#4d3705"
-            font-family="Georgia, 'Times New Roman', serif"
-            font-size="30"
-            font-style="italic"
-            font-weight="700"
-            letter-spacing="1"
-          >E &amp; S</text>
-        </svg>
-      </div>
-
+      <div class="wax-seal">E &amp; S</div>
       <div class="env-caption">
         <strong>Esra &amp; Salih</strong>
         <span>Mühre dokunarak açın</span>
@@ -385,7 +350,7 @@
       <h2>Mekan ve Yol Tarifi</h2>
       <p class="subtitle">Özel günümüzü harika bir mekanda kutluyoruz.</p>
       <div class="photo-box">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Düğün mekanı ve kutlama atmosferi" />
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80" alt="Düğün mekanı ve kutlama atmosferi" />
       </div>
       <div class="badge">Karşılama ve Kutlama</div>
       <h3>Schloß Oberhausen</h3>
