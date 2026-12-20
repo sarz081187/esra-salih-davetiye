@@ -164,16 +164,6 @@
       transition: opacity 0.3s ease, transform 0.35s ease;
     }
 
-    .flap-hint {
-      margin-top: 8px;
-      color: #6b3e3e;
-      font-size: clamp(0.72rem, 2.2vw, 0.9rem);
-      font-weight: 600;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      opacity: 0.9;
-    }
-
     .skip-btn {
       position: fixed;
       top: 18px;
@@ -280,10 +270,19 @@
     }
 
     h1 {
-      font-size: 34px;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--text);
+      font-size: clamp(3.6rem, 13vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+
+    .hero h1.script-title {
+      font-size: clamp(3.6rem, 13vw, 5.2rem) !important;
+      font-weight: 400 !important;
+      line-height: 1.08 !important;
+      margin-bottom: 12px;
+      color: var(--accent);
     }
 
     h2 {
@@ -621,7 +620,7 @@
   <main class="container">
     <section class="card hero">
       <div class="eyebrow">Evleniyoruz!</div>
-      <h3>Esra &amp; Salih</h3>
+      <h1 class="script-title">Esra &amp; Salih</h1>
       <p class="subtitle">Bu özel günümüzü birlikte kutlamak için sizleri aramızda görmekten mutluluk duyarız.</p>
       <div class="countdown" aria-label="Geri Sayım">
         <div class="cd-box">
@@ -644,16 +643,17 @@
 
     <section class="card">
       <h2>Mekan ve Yol Tarifi</h2>
-          <div class="photo-box">
+      <div class="photo-box">
         <img
           src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
-          alt="Schloß Oberhausen düğün atmosferi"
+          alt="Schloss Oberhausen düğün atmosferi"
           onerror="this.src='https://placehold.co/1000x440/e9e1d8/6b3e3e?text=Schloss+Oberhausen'"
         />
       </div>
-           <h3>Schloss Oberhausen</h3>
-      <p class="subtitle">11:30 - 12:30 <br/>Konrad-Adenauer-Allee 46 , 46047 Oberhausen </br></p>
-          <a
+      <div class="badge">Nikah ve Kutlama</div>
+      <h3>Schloss Oberhausen</h3>
+      <p class="subtitle">11:30 - 12:30<br />Konrad-Adenauer-Allee 46<br />46047 Oberhausen</p>
+      <a
         class="btn btn-outline"
         target="_blank"
         rel="noopener noreferrer"
@@ -668,21 +668,21 @@
       <div class="timeline-item">
         <span class="time">11:30</span>
         <strong>Nikah Töreni</strong>
-        <p class="subtitle" style="margin: 4px 0 0;">Yerleşme ve Tören başlangıcı.</p>
+        <p class="subtitle" style="margin: 4px 0 0;">Yerleşme ve tören başlangıcı.</p>
       </div>
       <div class="timeline-item">
         <span class="time">14:00</span>
         <strong>Yemek</strong>
-       <h3> <p class="subtitle" style="margin: 4px 0 0;">Öz Adana Restaurant</p></h3>
-        <p class="subtitle" style="margin: 4px 0 0;"> Gelsenkirchener Str. 255, 45327 Essen-Stadtbezirke VI </p>
-           <a
-        class="btn btn-outline"
-        target="_blank"
-        rel="noopener noreferrer"
-        href="https://maps.app.goo.gl/MHnWAbVh8iCGbs8N6"
-      >
-        Yol Tarifi Göster
-      </a>
+        <p class="subtitle" style="margin: 4px 0 0;">Öz Adana Restaurant</p>
+        <p class="subtitle" style="margin: 0 0 12px;">Gelsenkirchener Str. 255, 45327 Essen-Stadtbezirke VI</p>
+        <a
+          class="btn btn-outline"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="https://maps.app.goo.gl/MHnWAbVh8iCGbs8N6"
+        >
+          Yol Tarifi Göster
+        </a>
       </div>
     </section>
 
